@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Ayesha ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+height:100vh;
+background:linear-gradient(180deg,#0f2027,#203a43,#2c5364);
+display:flex;justify-content:center;align-items:center;color:#fff;font-family:'Playfair Display',serif;overflow:hidden;
+position:relative;
+}
+.card{
+position:relative;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+padding:50px;
+border-radius:25px;
+text-align:center;
+max-width:500px;
+animation:fadeIn 2.5s ease;
+}
+h1{
+font-family:'Great Vibes',cursive;font-size:48px;color:#ffb4c6;
+}
+p{
+margin-top:20px;font-size:18px;line-height:1.7;color:#f1f1f1;
+min-height:50px;
+}
+button{
+margin-top:35px;padding:14px 40px;font-size:16px;border-radius:40px;border:none;cursor:pointer;
+background:linear-gradient(45deg,#ff4d6d,#ff758f);color:white;transition:0.4s;
+}
+button:hover{transform:scale(1.08);box-shadow:0 15px 30px rgba(255,77,109,0.5);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(40px) scale(0.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+.floating-heart{
+position:absolute;
+width:20px;height:20px;
+background:red;
+transform:rotate(45deg);
+animation:floatUp linear infinite;
+}
+.floating-heart::before,.floating-heart::after{
+content:'';position:absolute;width:20px;height:20px;background:red;border-radius:50%;
+}
+.floating-heart::before{top:-10px;left:0;}
+.floating-heart::after{left:10px;top:0;}
+@keyframes floatUp{
+0%{transform:translateY(0) rotate(45deg);opacity:1;}
+100%{transform:translateY(-600px) rotate(45deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts container -->
+<div id="hearts"></div>
+
+<div class="card">
+<h1>Hey Ayesha</h1>
+<p id="typed"></p>
+<button onclick="yesClicked()">Yes, Always 💍</button>
+</div>
+
+<!-- Background music -->
+<audio id="bgmusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay loop></audio>
+
+<script>
+// Typed text effect
+const message = "Will you be my Valentine ? ❤️";
+let i = 0;
+const typed = document.getElementById("typed");
+function typeWriter(){
+  if(i<message.length){
+    typed.innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter,100);
+  }
+}
+typeWriter();
+
+// Floating hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("floating-heart");
+  heart.style.left = Math.random()*100+"%";
+  heart.style.animationDuration = 3+Math.random()*2+"s";
+  heart.style.fontSize = 10+Math.random()*10+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove()},5000);
+}
+setInterval(createHeart,300);
+
+// Yes button
+function yesClicked(){
+  document.body.innerHTML=`
+  <div style="
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(180deg,#000428,#004e92);
+  color:white;
+  font-family:'Great Vibes',cursive;
+  font-size:52px;
+  text-align:center;">
+  Forever begins with you, Ayesha  meri jaaan my future wife🥺❤️
+  </div>`;
+}
+</script>
+
+</body>
+</html>
